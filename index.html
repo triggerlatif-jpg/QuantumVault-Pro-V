@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuantumVault Pro V3</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- BACKGROUND EFFECTS -->
+
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="logo-area">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div>
+                    <h2>QuantumVault</h2>
+                    <span>PRO V3</span>
+                </div>
+
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <button class="nav-btn active" data-page="dashboard">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </button>
+
+                <button class="nav-btn" data-page="vault">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Vault CRUD</span>
+                </button>
+
+                <button class="nav-btn" data-page="threat">
+                    <i class="fa-solid fa-satellite-dish"></i>
+                    <span>Threat Radar</span>
+                </button>
+
+                <button class="nav-btn" data-page="dna">
+                    <i class="fa-solid fa-dna"></i>
+                    <span>Security DNA</span>
+                </button>
+
+                
+                    <button class="nav-btn" data-page="password-checker">
+    <i class="fa-solid fa-key"></i>
+    <span>Password Checker</span>
+</button>
+
+<button class="nav-btn" data-page="email-risk-checker">
+    <i class="fa-solid fa-envelope-circle-check"></i>
+    <span>Email Risk Checker</span>
+</button>
+
+<button class="nav-btn" data-page="hacker-vision">
+    <i class="fa-solid fa-user-secret"></i>
+    <span>Hacker Vision</span>
+</button>
+
+<button class="nav-btn" data-page="time-machine">
+    <i class="fa-solid fa-clock-rotate-left"></i>
+    <span>Time Machine</span>
+</button>
+
+<button class="nav-btn" data-page="fortress-builder">
+    <i class="fa-solid fa-fort-awesome"></i>
+    <span>Fortress Builder</span>
+</button>
+
+<button class="nav-btn" data-page="qai-assistant">
+    <i class="fa-solid fa-robot"></i>
+    <span>Q-AI Assistant</span>
+</button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <div class="glass-mini-card">
+                    <h4>Vault Status</h4>
+                    <span id="sidebarVaultStatus">
+                        Secure
+                    </span>
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar glass-card">
+
+                <div class="topbar-left">
+
+                    <h1>
+                        QuantumVault Command Center
+                    </h1>
+
+                    <p>
+                        Advanced Cyber Security Intelligence Platform
+                    </p>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="search-box">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="text"
+                            id="globalSearch"
+                            placeholder="Search modules...">
+
+                    </div>
+
+                    <div class="security-pill">
+
+                        <i class="fa-solid fa-shield"></i>
+                        <span>Protected</span>
+
+                    </div>
+
+                    <button class="icon-btn">
+                        <i class="fa-solid fa-bell"></i>
+                    </button>
+
+                    <div class="profile-card">
+
+                        <div class="profile-avatar">
+                            Q
+                        </div>
+
+                        <div>
+                            <h4>Quantum User</h4>
+                            <span>Administrator</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- DASHBOARD -->
+
+            <section class="page active-page" id="dashboard">
+
+                <div class="page-title">
+
+                    <h2>Dashboard</h2>
+
+                    <p>
+                        Security Intelligence Overview
+                    </p>
+
+                </div>
+
+                <!-- STATS -->
+
+                <div class="stats-grid">
+
+                    <div class="glass-card stat-card">
+
+                        <div class="stat-icon purple">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3 id="totalVaults">
+                                0
+                            </h3>
+
+                            <span>
+                                Vault Entries
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="glass-card stat-card">
+
+                        <div class="stat-icon blue">
+
+                            <i class="fa-solid fa-shield"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3 id="securityScore">
+                                100
+                            </h3>
+
+                            <span>
+                                Security Score
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="glass-card stat-card">
+
+                        <div class="stat-icon red">
+
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3 id="riskCount">
+                                0
+                            </h3>
+
+                            <span>
+                                Threat Alerts
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="glass-card stat-card">
+
+                        <div class="stat-icon cyan">
+
+                            <i class="fa-solid fa-fingerprint"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3 id="dnaLevel">
+                                A+
+                            </h3>
+
+                            <span>
+                                Security DNA
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- COMMAND CENTER -->
+
+                <div class="command-grid">
+
+                    <div class="glass-card command-card">
+
+                        <div class="section-header">
+
+                            <h3>
+                                Security Overview
+                            </h3>
+
+                        </div>
+
+                        <div class="security-circle">
+
+                            <div class="circle-inner">
+
+                                <h2 id="meterScore">
+                                    100%
+                                </h2>
+
+                                <span>
+                                    Protected
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="glass-card command-card">
+
+                        <div class="section-header">
+
+                            <h3>
+                                Quick Actions
+                            </h3>
+
+                        </div>
+
+                        <div class="quick-actions">
+
+                            <button id="quickAddVault">
+                                <i class="fa-solid fa-plus"></i>
+                                Add Vault
+                            </button>
+
+                            <button id="quickThreatScan">
+                                <i class="fa-solid fa-satellite-dish"></i>
+                                Threat Scan
+                            </button>
+
+                            <button id="quickDNA">
+                                <i class="fa-solid fa-dna"></i>
+                                Generate DNA
+                            </button>
+
+                            <button id="quickReport">
+                                <i class="fa-solid fa-file-shield"></i>
+                                Security Report
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="glass-card command-card">
+
+                        <div class="section-header">
+
+                            <h3>
+                                System Status
+                            </h3>
+
+                        </div>
+
+                        <div class="status-list">
+
+                            <div class="status-row">
+                                <span>Firewall</span>
+                                <strong class="green-status">
+                                    ACTIVE
+                                </strong>
+                            </div>
+
+                            <div class="status-row">
+                                <span>Vault Engine</span>
+                                <strong class="green-status">
+                                    ACTIVE
+                                </strong>
+                            </div>
+
+                            <div class="status-row">
+                                <span>Threat Monitor</span>
+                                <strong class="green-status">
+                                    ACTIVE
+                                </strong>
+                            </div>
+
+                            <div class="status-row">
+                                <span>Encryption</span>
+                                <strong class="green-status">
+                                    ENABLED
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                                <!-- RECENT ACTIVITY -->
+
+                <div class="dashboard-bottom-grid">
+
+                    <div class="glass-card timeline-card">
+
+                        <div class="section-header">
+                            <h3>Recent Activity Timeline</h3>
+                        </div>
+
+                        <div id="activityList" class="activity-list"></div>
+
+                    </div>
+
+                    <div class="glass-card insights-card">
+
+                        <div class="section-header">
+                            <h3>Security Insights</h3>
+                        </div>
+
+                        <div id="securityInsights">
+
+                            <div class="insight-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>No security issues detected.</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- VAULT CRUD -->
+
+            <section class="page" id="vault">
+
+                <div class="page-title">
+
+                    <h2>Vault CRUD</h2>
+
+                    <p>
+                        Store, Edit and Protect Credentials
+                    </p>
+
+                </div>
+
+                <div class="vault-layout">
+
+                    <!-- FORM -->
+
+                    <div class="glass-card vault-form-card">
+
+                        <div class="section-header">
+                            <h3>Add Credential</h3>
+                        </div>
+
+                        <form id="vaultForm">
+
+                            <input type="hidden" id="editId">
+
+                            <div class="input-group">
+                                <label>Website / App</label>
+                                <input type="text" id="siteName" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Username / Email</label>
+                                <input type="text" id="username" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Password</label>
+                                <input type="text" id="password" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Category</label>
+
+                                <select id="category">
+
+                                    <option value="Social">Social</option>
+                                    <option value="Work">Work</option>
+                                    <option value="Banking">Banking</option>
+                                    <option value="Personal">Personal</option>
+
+                                </select>
+
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="primary-btn"
+                                id="saveVaultBtn">
+
+                                Save Credential
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <!-- RECORDS -->
+
+                    <div class="glass-card vault-records-card">
+
+                        <div class="records-top">
+
+                            <h3>Vault Records</h3>
+
+                            <input
+                                type="text"
+                                id="searchVault"
+                                placeholder="Search credentials...">
+
+                        </div>
+
+                        <div id="vaultList" class="vault-list">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- THREAT RADAR -->
+
+            <section class="page" id="threat">
+
+                <div class="page-title">
+
+                    <h2>Threat Radar</h2>
+
+                    <p>
+                        Security Weakness Detection Engine
+                    </p>
+
+                </div>
+
+                <div class="threat-grid">
+
+                    <div class="glass-card threat-card">
+
+                        <i class="fa-solid fa-copy"></i>
+
+                        <h2 id="duplicatePasswords">
+                            0
+                        </h2>
+
+                        <span>
+                            Duplicate Passwords
+                        </span>
+
+                    </div>
+
+                    <div class="glass-card threat-card">
+
+                        <i class="fa-solid fa-unlock"></i>
+
+                        <h2 id="weakPasswords">
+                            0
+                        </h2>
+
+                        <span>
+                            Weak Passwords
+                        </span>
+
+                    </div>
+
+                    <div class="glass-card threat-card">
+
+                        <i class="fa-solid fa-shield-virus"></i>
+
+                        <h2 id="riskLevel">
+                            LOW
+                        </h2>
+
+                        <span>
+                            Risk Level
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="glass-card radar-card">
+
+                    <div class="section-header">
+
+                        <h3>Threat Analysis</h3>
+
+                    </div>
+
+                    <div id="threatAnalysis">
+
+                        Add credentials to generate security analysis.
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- SECURITY DNA -->
+
+            <section class="page" id="dna">
+
+                <div class="page-title">
+
+                    <h2>Security DNA</h2>
+
+                    <p>
+                        Understand Your Security Behavior
+                    </p>
+
+                </div>
+
+                <div class="dna-grid">
+
+                    <div class="glass-card dna-card">
+
+                        <h3>Security Type</h3>
+
+                        <div id="securityType">
+                            Guardian
+                        </div>
+
+                    </div>
+
+                    <div class="glass-card dna-card">
+
+                        <h3>Password Habit</h3>
+
+                        <div id="passwordHabit">
+                            Strong
+                        </div>
+
+                    </div>
+
+                    <div class="glass-card dna-card">
+
+                        <h3>Vault Health</h3>
+
+                        <div id="vaultHealth">
+                            Excellent
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ================================================= -->
+            <!-- BUNDLE 2 PLACEHOLDERS - DO NOT DELETE THESE       -->
+            <!-- ================================================= -->
+<!-- PASSWORD CHECKER -->
+
+<section class="page" id="password-checker">
+
+    <div class="page-title">
+        <h2>Password Checker</h2>
+        <p>Analyze Password Strength & Security</p>
+    </div>
+
+    <div class="checker-grid">
+
+        <div class="glass-card checker-card">
+
+            <h3>Password Analysis</h3>
+
+            <input
+                type="text"
+                id="passwordCheckerInput"
+                placeholder="Enter password">
+
+            <button id="analyzePasswordBtn"
+                class="primary-btn">
+                Analyze Password
+            </button>
+
+        </div>
+
+        <div class="glass-card checker-card">
+
+            <h3>Results</h3>
+
+            <div id="passwordStrengthResult">
+                Waiting...
+            </div>
+
+            <div id="passwordEntropyResult">
+                -
+            </div>
+
+            <div id="passwordSuggestions">
+                -
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EMAIL RISK CHECKER -->
+
+<section class="page" id="email-risk-checker">
+
+    <div class="page-title">
+        <h2>Email Risk Checker</h2>
+        <p>Detect Risky Email Patterns</p>
+    </div>
+
+    <div class="checker-grid">
+
+        <div class="glass-card checker-card">
+
+            <input
+                type="email"
+                id="emailRiskInput"
+                placeholder="Enter email">
+
+            <button
+                id="emailRiskBtn"
+                class="primary-btn">
+
+                Analyze Email
+
+            </button>
+
+        </div>
+
+        <div class="glass-card checker-card">
+
+            <h3>Email Report</h3>
+
+            <div id="emailRiskResult">
+                Waiting...
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HACKER VISION -->
+
+<section class="page" id="hacker-vision">
+
+    <div class="page-title">
+        <h2>Hacker Vision</h2>
+        <p>View Your Vault Like An Attacker</p>
+    </div>
+
+    <div class="glass-card hacker-card">
+
+        <button
+            id="runHackerVision"
+            class="primary-btn">
+
+            Run Analysis
+
+        </button>
+
+        <div id="hackerVisionOutput">
+
+            No analysis generated.
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TIME MACHINE -->
+
+<section class="page" id="time-machine">
+
+    <div class="page-title">
+        <h2>Time Machine</h2>
+        <p>Restore Previous Vault States</p>
+    </div>
+
+    <div class="glass-card">
+
+        <button
+            id="createSnapshotBtn"
+            class="primary-btn">
+
+            Create Snapshot
+
+        </button>
+
+        <div
+            id="snapshotList"
+            class="snapshot-list">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FORTRESS BUILDER -->
+
+<section class="page" id="fortress-builder">
+
+    <div class="page-title">
+        <h2>Fortress Builder</h2>
+        <p>Level Up Your Security</p>
+    </div>
+
+    <div class="fortress-grid">
+
+        <div class="glass-card fortress-card">
+
+            <h3>Security Level</h3>
+
+            <div id="fortressLevel">
+                1
+            </div>
+
+        </div>
+
+        <div class="glass-card fortress-card">
+
+            <h3>Fortress XP</h3>
+
+            <div id="fortressXP">
+                0
+            </div>
+
+        </div>
+
+        <div class="glass-card fortress-card">
+
+            <button
+                id="upgradeFortressBtn"
+                class="primary-btn">
+
+                Upgrade Fortress
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Q-AI ASSISTANT -->
+
+<section class="page" id="qai-assistant">
+
+    <div class="page-title">
+        <h2>Q-AI Assistant</h2>
+        <p>Offline Security Advisor</p>
+    </div>
+
+    <div class="glass-card qai-card">
+
+        <div
+            id="qaiMessages"
+            class="qai-messages">
+
+        </div>
+
+        <div class="qai-input">
+
+            <input
+                type="text"
+                id="qaiInput"
+                placeholder="Ask Q-AI...">
+
+            <button
+                id="qaiSendBtn">
+
+                Send
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+            
+
+        </main>
+
+    </div>
+
+    <script src="scrip.js"></script>
+
+</body>
+</html>

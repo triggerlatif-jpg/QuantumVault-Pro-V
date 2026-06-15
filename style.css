@@ -1,0 +1,1574 @@
+/* ==================================================
+   QUANTUMVAULT PRO V3
+   CSS PART 1/2
+   DO NOT MODIFY EXISTING CLASS NAMES
+================================================== */
+
+:root{
+
+    --bg:#050816;
+    --bg2:#0b1023;
+
+    --glass:rgba(255,255,255,0.08);
+    --glass-border:rgba(255,255,255,0.12);
+
+    --purple:#8b5cf6;
+    --blue:#3b82f6;
+    --cyan:#06b6d4;
+
+    --red:#ef4444;
+    --green:#22c55e;
+
+    --white:#ffffff;
+    --text:#e5e7eb;
+    --muted:#94a3b8;
+
+    --shadow:
+        0 8px 30px rgba(0,0,0,.35);
+
+    --radius:22px;
+
+}
+
+/* ===================================
+   RESET
+=================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    radial-gradient(circle at top left,
+    rgba(139,92,246,.18),
+    transparent 35%),
+
+    radial-gradient(circle at bottom right,
+    rgba(59,130,246,.18),
+    transparent 35%),
+
+    var(--bg);
+
+    color:var(--text);
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+}
+
+/* ===================================
+   BACKGROUND ORBS
+=================================== */
+
+.bg-orb{
+
+    position:fixed;
+
+    border-radius:50%;
+
+    filter:blur(120px);
+
+    z-index:-1;
+
+    pointer-events:none;
+}
+
+.orb-1{
+
+    width:350px;
+    height:350px;
+
+    background:var(--purple);
+
+    top:-100px;
+    left:-100px;
+
+    opacity:.25;
+}
+
+.orb-2{
+
+    width:350px;
+    height:350px;
+
+    background:var(--blue);
+
+    right:-100px;
+    top:120px;
+
+    opacity:.20;
+}
+
+.orb-3{
+
+    width:300px;
+    height:300px;
+
+    background:var(--cyan);
+
+    bottom:-120px;
+    left:30%;
+
+    opacity:.15;
+}
+
+/* ===================================
+   APP LAYOUT
+=================================== */
+
+.app-container{
+
+    display:flex;
+
+    min-height:100vh;
+}
+
+.main-content{
+
+    flex:1;
+
+    padding:28px;
+
+    margin-left:280px;
+}
+
+/* ===================================
+   GLASS SYSTEM
+=================================== */
+
+.glass-card{
+
+    background:var(--glass);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid var(--glass-border);
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+}
+
+.glass-mini-card{
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:18px;
+
+    padding:18px;
+}
+
+/* ===================================
+   SIDEBAR
+=================================== */
+
+.sidebar{
+
+    position:fixed;
+
+    left:0;
+    top:0;
+
+    width:280px;
+    height:100vh;
+
+    background:
+    rgba(10,14,28,.85);
+
+    backdrop-filter:blur(20px);
+
+    border-right:
+    1px solid rgba(255,255,255,.08);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+
+    padding:24px;
+}
+
+.logo-area{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    margin-bottom:30px;
+}
+
+.logo-icon{
+
+    width:60px;
+    height:60px;
+
+    border-radius:18px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:24px;
+
+    background:
+    linear-gradient(
+    135deg,
+    var(--purple),
+    var(--blue)
+    );
+
+    color:white;
+}
+
+.logo-area h2{
+
+    font-size:1.2rem;
+}
+
+.logo-area span{
+
+    color:var(--muted);
+
+    font-size:.85rem;
+}
+
+.sidebar-nav{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+}
+
+.nav-btn{
+
+    width:100%;
+
+    border:none;
+
+    cursor:pointer;
+
+    color:var(--text);
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:14px 16px;
+
+    border-radius:14px;
+
+    background:transparent;
+
+    transition:.25s;
+}
+
+.nav-btn:hover{
+
+    background:
+    rgba(255,255,255,.07);
+
+    transform:translateX(4px);
+}
+
+.nav-btn.active{
+
+    background:
+    linear-gradient(
+    135deg,
+    rgba(139,92,246,.35),
+    rgba(59,130,246,.35)
+    );
+
+    border:
+    1px solid rgba(255,255,255,.08);
+}
+
+.nav-btn i{
+
+    width:22px;
+
+    text-align:center;
+}
+
+.locked{
+
+    opacity:.55;
+}
+
+.sidebar-footer{
+
+    margin-top:25px;
+}
+
+.sidebar-footer h4{
+
+    margin-bottom:6px;
+}
+
+#sidebarVaultStatus{
+
+    color:var(--green);
+
+    font-weight:600;
+}
+
+/* ===================================
+   TOPBAR
+=================================== */
+
+.topbar{
+
+    padding:22px 28px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    margin-bottom:28px;
+}
+
+.topbar-left h1{
+
+    font-size:1.7rem;
+
+    margin-bottom:5px;
+}
+
+.topbar-left p{
+
+    color:var(--muted);
+
+    font-size:.9rem;
+}
+
+.topbar-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    flex-wrap:wrap;
+}
+
+.search-box{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:12px 15px;
+
+    border-radius:14px;
+
+    background:
+    rgba(255,255,255,.05);
+
+    border:
+    1px solid rgba(255,255,255,.08);
+}
+
+.search-box input{
+
+    border:none;
+
+    outline:none;
+
+    background:transparent;
+
+    color:white;
+
+    width:220px;
+}
+
+.search-box i{
+
+    color:var(--muted);
+}
+
+.security-pill{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:10px 16px;
+
+    border-radius:999px;
+
+    background:
+    rgba(34,197,94,.15);
+
+    color:var(--green);
+
+    border:
+    1px solid rgba(34,197,94,.25);
+}
+
+.icon-btn{
+
+    width:46px;
+    height:46px;
+
+    border:none;
+
+    cursor:pointer;
+
+    color:white;
+
+    border-radius:14px;
+
+    background:
+    rgba(255,255,255,.08);
+
+    transition:.25s;
+}
+
+.icon-btn:hover{
+
+    transform:translateY(-2px);
+}
+
+.profile-card{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+.profile-avatar{
+
+    width:48px;
+    height:48px;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+    135deg,
+    var(--purple),
+    var(--blue)
+    );
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-weight:700;
+}
+
+/* ===================================
+   PAGE
+=================================== */
+
+.page{
+
+    display:none;
+}
+
+.active-page{
+
+    display:block;
+}
+
+.page-title{
+
+    margin-bottom:22px;
+}
+
+.page-title h2{
+
+    font-size:2rem;
+}
+
+.page-title p{
+
+    color:var(--muted);
+}
+
+/* ===================================
+   DASHBOARD STATS
+=================================== */
+
+.stats-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:20px;
+
+    margin-bottom:25px;
+}
+
+.stat-card{
+
+    padding:24px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+}
+
+.stat-icon{
+
+    width:65px;
+    height:65px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:24px;
+}
+
+.stat-icon.purple{
+
+    background:
+    rgba(139,92,246,.18);
+
+    color:var(--purple);
+}
+
+.stat-icon.blue{
+
+    background:
+    rgba(59,130,246,.18);
+
+    color:var(--blue);
+}
+
+.stat-icon.red{
+
+    background:
+    rgba(239,68,68,.18);
+
+    color:var(--red);
+}
+
+.stat-icon.cyan{
+
+    background:
+    rgba(6,182,212,.18);
+
+    color:var(--cyan);
+}
+
+.stat-card h3{
+
+    font-size:1.8rem;
+}
+
+.stat-card span{
+
+    color:var(--muted);
+}/* ===================================
+   COMMAND CENTER
+=================================== */
+
+.command-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    1.2fr 1fr 1fr;
+
+    gap:20px;
+
+    margin-bottom:25px;
+}
+
+.command-card{
+
+    padding:24px;
+}
+
+.section-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:20px;
+}
+
+.section-header h3{
+
+    font-size:1.1rem;
+}
+
+/* ===================================
+   SECURITY CIRCLE
+=================================== */
+
+.security-circle{
+
+    width:220px;
+    height:220px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+    conic-gradient(
+    var(--purple),
+    var(--blue),
+    var(--cyan),
+    var(--purple)
+    );
+
+    padding:12px;
+
+    animation:spinRing 25s linear infinite;
+}
+
+.circle-inner{
+
+    width:100%;
+    height:100%;
+
+    border-radius:50%;
+
+    background:#0b1023;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+}
+
+.circle-inner h2{
+
+    font-size:2rem;
+}
+
+.circle-inner span{
+
+    color:var(--muted);
+}
+
+@keyframes spinRing{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* ===================================
+   QUICK ACTIONS
+=================================== */
+
+.quick-actions{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:14px;
+}
+
+.quick-actions button{
+
+    border:none;
+
+    cursor:pointer;
+
+    color:white;
+
+    padding:16px;
+
+    border-radius:16px;
+
+    background:
+    linear-gradient(
+    135deg,
+    rgba(139,92,246,.4),
+    rgba(59,130,246,.4)
+    );
+
+    transition:.25s;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    align-items:center;
+}
+
+.quick-actions button:hover{
+
+    transform:
+    translateY(-4px);
+}
+
+/* ===================================
+   STATUS PANEL
+=================================== */
+
+.status-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+}
+
+.status-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    background:
+    rgba(255,255,255,.04);
+}
+
+.green-status{
+
+    color:var(--green);
+}
+
+/* ===================================
+   DASHBOARD LOWER GRID
+=================================== */
+
+.dashboard-bottom-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    1.5fr 1fr;
+
+    gap:20px;
+}
+
+.timeline-card,
+.insights-card{
+
+    padding:24px;
+}
+
+/* ===================================
+   ACTIVITY TIMELINE
+=================================== */
+
+.activity-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+}
+
+.activity-item{
+
+    display:flex;
+
+    gap:14px;
+
+    align-items:flex-start;
+}
+
+.activity-dot{
+
+    width:12px;
+    height:12px;
+
+    border-radius:50%;
+
+    margin-top:6px;
+
+    background:
+    var(--cyan);
+
+    box-shadow:
+    0 0 15px var(--cyan);
+}
+
+.activity-item h4{
+
+    margin-bottom:4px;
+}
+
+.activity-item span{
+
+    color:var(--muted);
+
+    font-size:.9rem;
+}
+
+/* ===================================
+   INSIGHTS
+=================================== */
+
+.insight-item{
+
+    display:flex;
+
+    gap:12px;
+
+    padding:14px;
+
+    border-radius:14px;
+
+    background:
+    rgba(255,255,255,.05);
+}
+
+.insight-item i{
+
+    color:var(--green);
+}
+
+/* ===================================
+   VAULT CRUD
+=================================== */
+
+.vault-layout{
+
+    display:grid;
+
+    grid-template-columns:
+    400px 1fr;
+
+    gap:20px;
+}
+
+.vault-form-card,
+.vault-records-card{
+
+    padding:24px;
+}
+
+.records-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:16px;
+
+    margin-bottom:20px;
+}
+
+.records-top input{
+
+    width:250px;
+}
+
+.input-group{
+
+    margin-bottom:18px;
+}
+
+.input-group label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-size:.92rem;
+}
+
+.input-group input,
+.input-group select{
+
+    width:100%;
+
+    padding:14px;
+
+    border-radius:14px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    background:
+    rgba(255,255,255,.05);
+
+    color:white;
+
+    outline:none;
+}
+
+.primary-btn{
+
+    width:100%;
+
+    border:none;
+
+    cursor:pointer;
+
+    color:white;
+
+    padding:15px;
+
+    border-radius:14px;
+
+    font-weight:600;
+
+    background:
+    linear-gradient(
+    135deg,
+    var(--purple),
+    var(--blue)
+    );
+}
+
+.vault-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+    max-height:600px;
+
+    overflow:auto;
+}
+
+/* ===================================
+   THREAT RADAR
+=================================== */
+
+.threat-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:20px;
+
+    margin-bottom:20px;
+}
+
+.threat-card{
+
+    padding:24px;
+
+    text-align:center;
+}
+
+.threat-card i{
+
+    font-size:2rem;
+
+    margin-bottom:12px;
+
+    color:var(--purple);
+}
+
+.threat-card h2{
+
+    margin-bottom:8px;
+}
+
+.radar-card{
+
+    padding:24px;
+}
+
+#threatAnalysis{
+
+    color:var(--muted);
+
+    line-height:1.8;
+}
+
+/* ===================================
+   SECURITY DNA
+=================================== */
+
+.dna-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:20px;
+}
+
+.dna-card{
+
+    padding:28px;
+
+    text-align:center;
+}
+
+.dna-card h3{
+
+    margin-bottom:16px;
+}
+
+#securityType,
+#passwordHabit,
+#vaultHealth{
+
+    font-size:1.4rem;
+
+    font-weight:700;
+
+    color:var(--cyan);
+}
+
+/* ===================================
+   SCROLLBAR
+=================================== */
+
+::-webkit-scrollbar{
+
+    width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:
+    linear-gradient(
+    var(--purple),
+    var(--blue)
+    ); 
+
+    border-radius:20px;
+}
+
+/* ===================================
+   BUNDLE 2 PLACEHOLDERS
+=================================== */
+
+#password-checker,
+#email-risk-checker,
+#hacker-vision,
+#time-machine,
+#fortress-builder,
+#qai-assistant{
+
+    min-height:500px;
+}
+
+/* QUANTUMVAULT-BUNDLE2-CSS-START */
+/* ===================================
+   PASSWORD + EMAIL CHECKERS
+=================================== */
+
+.checker-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:20px;
+}
+
+.checker-card{
+
+    padding:24px;
+}
+
+.checker-card input{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-bottom:15px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:14px;
+
+    color:white;
+
+    background:
+    rgba(255,255,255,.05);
+
+    border:
+    1px solid rgba(255,255,255,.08);
+}
+
+#passwordStrengthResult,
+#passwordEntropyResult,
+#passwordSuggestions,
+#emailRiskResult{
+
+    margin-top:15px;
+
+    padding:14px;
+
+    border-radius:14px;
+
+    background:
+    rgba(255,255,255,.05);
+}
+
+/* ===================================
+   HACKER VISION
+=================================== */
+
+.hacker-card{
+
+    padding:25px;
+}
+
+#hackerVisionOutput{
+
+    margin-top:20px;
+
+    min-height:180px;
+
+    padding:18px;
+
+    border-radius:14px;
+
+    background:
+    rgba(255,255,255,.05);
+
+    line-height:1.8;
+}
+
+/* ===================================
+   TIME MACHINE
+=================================== */
+
+.snapshot-list{
+
+    margin-top:20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+}
+
+.snapshot-item{
+
+    padding:14px;
+
+    border-radius:14px;
+
+    background:
+    rgba(255,255,255,.05);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+.snapshot-item button{
+
+    border:none;
+
+    cursor:pointer;
+
+    padding:8px 14px;
+
+    border-radius:10px;
+
+    background:var(--blue);
+
+    color:white;
+}
+
+/* ===================================
+   FORTRESS BUILDER
+=================================== */
+
+.fortress-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:20px;
+}
+
+.fortress-card{
+
+    padding:25px;
+
+    text-align:center;
+}
+
+#fortressLevel{
+
+    font-size:2rem;
+
+    font-weight:700;
+
+    color:var(--cyan);
+}
+
+#fortressXP{
+
+    font-size:2rem;
+
+    font-weight:700;
+
+    color:var(--purple);
+}
+
+/* ===================================
+   QAI ASSISTANT
+=================================== */
+
+.qai-card{
+
+    padding:24px;
+
+    height:600px;
+
+    display:flex;
+
+    flex-direction:column;
+}
+
+.qai-messages{
+
+    flex:1;
+
+    overflow:auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+    margin-bottom:20px;
+}
+
+.qai-msg{
+
+    padding:14px 18px;
+
+    border-radius:14px;
+
+    max-width:75%;
+}
+
+.qai-user{
+
+    align-self:flex-end;
+
+    background:
+    linear-gradient(
+    135deg,
+    var(--purple),
+    var(--blue)
+    );
+}
+
+.qai-bot{
+
+    align-self:flex-start;
+
+    background:
+    rgba(255,255,255,.08);
+}
+
+.qai-input{
+
+    display:flex;
+
+    gap:10px;
+}
+
+.qai-input input{
+
+    flex:1;
+
+    padding:14px;
+
+    border:none;
+
+    outline:none;
+
+    color:white;
+
+    border-radius:14px;
+
+    background:
+    rgba(255,255,255,.05);
+
+    border:
+    1px solid rgba(255,255,255,.08);
+}
+
+.qai-input button{
+
+    border:none;
+
+    cursor:pointer;
+
+    padding:14px 20px;
+
+    border-radius:14px;
+
+    color:white;
+
+    background:
+    linear-gradient(
+    135deg,
+    var(--purple),
+    var(--blue)
+    );
+}
+
+/* ===================================
+   RESULT COLORS
+=================================== */
+
+.result-good{
+
+    color:#22c55e;
+}
+
+.result-medium{
+
+    color:#f59e0b;
+}
+
+.result-bad{
+
+    color:#ef4444;
+}
+
+/* ===================================
+   MOBILE
+=================================== */
+
+@media(max-width:992px){
+
+    .checker-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .fortress-grid{
+
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:768px){
+
+    .qai-card{
+
+        height:auto;
+    }
+
+    .qai-messages{
+
+        min-height:350px;
+    }
+
+    .qai-input{
+
+        flex-direction:column;
+    }
+
+    .qai-input button{
+
+        width:100%;
+    }
+}
+
+/* QUANTUMVAULT-BUNDLE2-CSS-END */
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media(max-width:1200px){
+
+    .command-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .dashboard-bottom-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .vault-layout{
+
+        grid-template-columns:1fr;
+    }
+
+    .dna-grid{
+
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:992px){
+
+    .sidebar{
+
+        width:90px;
+    }
+
+    .sidebar span,
+    .logo-area div,
+    .sidebar-footer{
+
+        display:none;
+    }
+
+    .main-content{
+
+        margin-left:90px;
+    }
+
+    .stats-grid{
+
+        grid-template-columns:
+        repeat(2,1fr);
+    }
+
+    .threat-grid{
+
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:768px){
+
+    .main-content{
+
+        margin-left:0;
+
+        padding:15px;
+    }
+
+    .sidebar{
+
+        display:none;
+    }
+
+    .topbar{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+    }
+
+    .topbar-right{
+
+        width:100%;
+    }
+
+    .search-box{
+
+        width:100%;
+    }
+
+    .search-box input{
+
+        width:100%;
+    }
+
+    .stats-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .quick-actions{
+
+        grid-template-columns:1fr;
+    }
+}.edit-btn,
+.delete-btn{
+
+    border:none;
+    cursor:pointer;
+
+    padding:10px 14px;
+
+    border-radius:10px;
+
+    color:white;
+}
+
+.edit-btn{
+
+    background:#3b82f6;
+}
+
+.delete-btn{
+
+    background:#ef4444;
+}
